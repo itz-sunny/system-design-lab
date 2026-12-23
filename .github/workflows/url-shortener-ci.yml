@@ -1,0 +1,32 @@
+name: URL Shortener CI
+on:
+  push:
+    paths:
+      - 'apps/01-url-shortener/**'
+      - '.github/workflows/url-shortener-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/01-url-shortener/**'
+      - '.github/workflows/url-shortener-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/01-url-shortener
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build containers and run unit tests in Maven build stage
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Test API and concurrent alias allocation
+        run: python3 tests/smoke.py
+      - name: Capture diagnostics on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Clean up isolated CI containers and data
+        if: always()
+        run: docker compose down -v

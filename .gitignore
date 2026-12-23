@@ -1,0 +1,9 @@
+**/target/
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/*.class
+**/.env
+.idea/
+.vscode/
+.DS_Store
