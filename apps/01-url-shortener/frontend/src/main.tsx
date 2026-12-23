@@ -137,7 +137,7 @@ function App() {
     <div className="app">
       <header className="header"><div className="shell nav">
         <a className="brand" href="/"><span className="brand-icon"><Icon name="link"/></span> Linksmith<span className="brand-dot">.</span></a>
-        <div className="nav-meta"><a href="https://itz-sunny.github.io/#lab" target="_blank" rel="noreferrer">System Design Lab ↗</a><span className="version">V1</span></div>
+        <div className="nav-meta"><a href="/swagger-ui/index.html" target="_blank" rel="noreferrer">Swagger UI ↗</a><a href="https://github.com/itz-sunny/system-design-lab/blob/main/apps/01-url-shortener/docs/interview-revision.md" target="_blank" rel="noreferrer">Revision notes ↗</a><a className="lab-nav" href="https://itz-sunny.github.io/#lab" target="_blank" rel="noreferrer">System Design Lab ↗</a></div>
       </div></header>
       <main className="shell">
         <section className="hero">

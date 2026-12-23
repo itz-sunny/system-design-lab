@@ -1,10 +1,27 @@
 # Architecture and trade-offs
 
+For last-minute interview prep, see the [revision sheet and scaled architecture](interview-revision.md). The diagrams in this document describe the current V1 implementation.
+
 ## Requirements
 - Create independent mappings from a long URL to a unique short code; optional case-sensitive alias and expiration.
 - Redirect without server-side fetching, return 404 if unknown or 410 if expired.
 - Enable runnable local infrastructure and repeatable correctness checks.
 - Target a read-heavy workload as a qualitative design goal. No measured throughput or production SLO claim yet.
+
+## Deployed V1 topology
+
+```mermaid
+flowchart LR
+    B[Browser] --> F[Nginx and React UI]
+    F -->|API and Swagger proxy| S[API Kubernetes Service]
+    S --> A1[API pod 1]
+    S --> A2[API pod 2]
+    A1 --> PG[(PostgreSQL StatefulSet)]
+    A2 --> PG
+    PG --> PVC[(Persistent volume)]
+```
+
+Docker Compose runs one API instance. Kind manifests specify two; Kubernetes runtime has not yet been verified.
 
 ## Sequence
 

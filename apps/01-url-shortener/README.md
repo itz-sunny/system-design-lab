@@ -2,6 +2,11 @@
 
 Project 01 of [System Design Lab](../../README.md). An original URL shortener with a Spring Boot REST API, PostgreSQL storage, a React + TypeScript interface, Docker Compose, and Kubernetes manifests. **V1:** caching, analytics, and public access control are deliberately deferred.
 
+## Interview revision
+
+- [Crisp interview notes and deep dives](docs/interview-revision.md): requirements, estimation, HLD, sequences, and senior interview follow-ups.
+- [Implementation architecture](docs/architecture.md): V1 design and trade-offs.
+
 ## Start locally (Docker Compose)
 
 Prerequisites: Docker Engine / Docker Desktop with Compose v2 and Python 3 for smoke tests. No local Java, Maven, Node, or PostgreSQL installation is required to run the containers.
@@ -50,6 +55,16 @@ make k8s-images
 make k8s-deploy
 make k8s-forward
 ```
+
+## Swagger / OpenAPI
+
+Once the app is running (Compose or Kubernetes port-forward):
+
+- Swagger UI: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+- OpenAPI JSON: [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+- OpenAPI YAML: [http://localhost:8080/v3/api-docs.yaml](http://localhost:8080/v3/api-docs.yaml)
+
+Use Swagger's **Try it out** to create or inspect a link. For redirect testing, use `curl -i` to inspect the 302 and Location header without following the destination. Swagger's browser may follow the external redirect instead. Swagger is enabled for local development; set `SWAGGER_ENABLED=false` on the API to disable docs and UI before a public deployment.
 
 ## API contract
 
@@ -110,7 +125,7 @@ The documented credentials are disposable local demo values, not secrets. The Co
 
 ## Roadmap
 
-1. V1: create, redirect, custom aliases, expiry, Docker and Kind (source provided; validate runtime).
+1. V1: create, redirect, custom aliases, expiry, Docker and Kind (Docker build and integration smoke tests passed on original V1; Kubernetes validation pending).
 2. V2: Redis cache-aside, expiry-aware TTL, DB fallback, and load-test comparison.
 3. V3: Kafka click events, consumer idempotency, analytics UI.
 4. V4: distributed rate limiting, monitoring, load and failure experiments.

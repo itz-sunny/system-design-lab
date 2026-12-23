@@ -36,6 +36,18 @@ def iso(date):
 
 def main():
     check(request("/healthz")[0], 200, "UI health")
+    status, _, body = request("/v3/api-docs")
+    check(status, 200, "OpenAPI JSON through Nginx")
+    spec = json.loads(body)
+    assert spec["openapi"].startswith("3.")
+    check(spec["info"]["title"], "Linksmith URL Shortener API", "OpenAPI title")
+    for path, method, expected in [("/api/urls", "post", ["201","400","409","503"]),
+                                    ("/api/urls/{code}", "get", ["200","404"]),
+                                    ("/r/{code}", "get", ["302","404","410"])]:
+        responses = spec["paths"][path][method]["responses"]
+        assert all(code in responses for code in expected), (path, responses)
+    check(request("/swagger-ui/index.html")[0], 200, "Swagger UI through Nginx")
+    check(request("/v3/api-docs/swagger-config")[0], 200, "Swagger configuration")
     status, _, body = create()
     check(status, 201, "create generated code")
     data = json.loads(body)

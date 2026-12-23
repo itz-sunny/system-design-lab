@@ -24,3 +24,13 @@ management:
       group:
         readiness:
           include: readinessState,db
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    disable-swagger-default-url: true
+  paths-to-match:
+    - /api/urls
+    - /api/urls/**
+    - /r/**
